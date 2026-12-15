@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RED DUMPLING — L'Art du Ravioli &amp; Wonton Chinois | 50 Rue Dauphine, 75006 Paris</title>
+  <meta name="description" content="RED DUMPLING est un concept unique spécialisé dans les raviolis et wontons chinois faits à la main par nos chefs, dans un décor immersif inspiré des ruelles de Chengdu, au 50 Rue Dauphine, 75006 Paris." />
+  <meta property="og:title" content="RED DUMPLING — 100% Fait Maison | Saint-Germain-des-Prés, Paris" />
+  <meta property="og:description" content="Raviolis et wontons chinois faits à la main par nos chefs, recettes inédites des régions de Chine et décor immersif des ruelles de Chengdu à Paris 6e." />
+  <meta property="og:type" content="restaurant" />
+  <link rel="canonical" href="https://www.google.com/maps/search/?api=1&query=Red+Dumpling+50+Rue+Dauphine+75006+Paris" />
+
+  <!-- Données structurées Restaurant (Informations vérifiées) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "RED DUMPLING",
+    "description": "Red dumpling est un concept unique spécialisé dans les raviolis et wontons chinois avec des recettes inédites venues tout droit des différentes régions de Chine. Tout les dumplings et wontons sont faits à la main par nos chefs dans un décor immersif reprenant les ruelles de Chengdu.",
+    "servesCuisine": "Cuisine chinoise, Raviolis chinois, Wontons, Nouilles",
+    "telephone": "+33 1 43 25 54 85",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "50 Rue Dauphine",
+      "addressLocality": "Paris",
+      "postalCode": "75006",
+      "addressCountry": "FR"
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Red+Dumpling+50+Rue+Dauphine+75006+Paris",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"],
+        "opens": "12:00",
+        "closes": "22:45"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday"],
+        "opens": "12:00",
+        "closes": "23:00"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Polices Google Fonts : Cormorant Garamond, Playfair Display, DM Sans, Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+SC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Palette Éditoriale -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            chinese: ['"Noto Sans SC"', 'sans-serif']
+          },
+          colors: {
+            lacquer: {
+              950: '#171615',
+              900: '#231415',
+              800: '#5A0E17',
+              700: '#8F1725',
+              600: '#B82432'
+            },
+            ivory: {
+              50: '#FBF8F3',
+              100: '#F7F1E8',
+              200: '#E8DDCB',
+              300: '#D9C8AE'
+            },
+            champagne: {
+              400: '#CBB07E',
+              500: '#B99A65',
+              600: '#9A7C4A'
+            },
+            charcoal: {
+              800: '#33302E',
+              500: '#6D6761',
+              400: '#A7A19A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scrolling -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Feuille de style intégrée -->
+  <style>
+    :root {
+      --lacquer-red: #8F1725;
+      --rich-crimson: #B82432;
+      --ink-black: #171615;
+      --rice-ivory: #F7F1E8;
+      --soft-cream: #E8DDCB;
+      --champagne-gold: #B99A65;
+      --charcoal-grey: #33302E;
+      --warm-stone: #A7A19A;
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-magnetic: cubic-bezier(0.22, 1.28, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--rice-ivory);
+      color: var(--ink-black);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barre de progression de lecture */
+    #scroll-hairline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 9998;
+      background: linear-gradient(90deg, var(--lacquer-red), var(--rich-crimson), var(--champagne-gold));
+      pointer-events: none;
+    }
+
+    /* Masquage fluide de la barre de navigation */
+    #site-header {
+      transition: transform 0.45s var(--ease-editorial), opacity 0.35s ease;
+      will-change: transform, opacity;
+    }
+    #site-header.nav-hidden {
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Surfaces Liquid Glass */
+    .liquid-glass-dark {
+      background: linear-gradient(135deg, rgba(23, 22, 21, 0.78) 0%, rgba(45, 16, 19, 0.70) 100%);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(185, 154, 101, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .liquid-glass-light {
+      background: linear-gradient(145deg, rgba(251, 248, 243, 0.88) 0%, rgba(232, 221, 203, 0.74) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(143, 23, 37, 0.14);
+      box-shadow: 0 18px 44px rgba(23, 22, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Boutons filtres subtilement neumorphiques */
+    .neu-pill {
+      background: #F4EDE2;
+      box-shadow: 6px 6px 14px rgba(23, 22, 21, 0.08), -6px -6px 14px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(185, 154, 101, 0.22);
+      transition: all 0.35s var(--ease-editorial);
+    }
+    .neu-pill:hover {
+      box-shadow: 3px 3px 8px rgba(23, 22, 21, 0.1), -3px -3px 8px rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+    }
+    .neu-pill.active {
+      background: var(--lacquer-red);
+      color: var(--rice-ivory);
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(143, 23, 37, 0.25);
+      border-color: var(--lacquer-red);
+    }
+
+    /* Boutons magnétiques */
+    .magnetic-btn {
+      transition: transform 0.35s var(--ease-magnetic), background-color 0.3s ease, box-shadow 0.35s ease, color 0.3s ease;
+      will-change: transform;
+    }
+
+    /* Masque d'image éditorial */
+    .editorial-mask {
+      overflow: hidden;
+      position: relative;
+    }
+    .editorial-mask img {
+      transition: transform 1.1s var(--ease-editorial), filter 0.8s ease;
+      will-change: transform;
+    }
+    .editorial-mask:hover img {
+      transform: scale(1.045);
+    }
+
+    /* Animation vapeur douce */
+    @keyframes gentleSteam {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scaleX(0.95);
+      }
+      45% {
+        opacity: 0.42;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-28px) scaleX(1.08);
+      }
+    }
+    .steam-line-1 { animation: gentleSteam 3.6s ease-in-out infinite; }
+    .steam-line-2 { animation: gentleSteam 3.6s ease-in-out 1.1s infinite; }
+    .steam-line-3 { animation: gentleSteam 3.6s ease-in-out 2.2s infinite; }
+
+    /* Effet projecteur interactif sur cartes */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(185, 154, 101, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Curseur éditorial desktop uniquement */
+    @media (hover: hover) and (pointer: fine) {
+      .editorial-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(185, 154, 101, 0.75);
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 9996;
+        transform: translate(-50%, -50%);
+        transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+      }
+      .editorial-cursor.expanded {
+        width: 52px;
+        height: 52px;
+        background-color: rgba(143, 23, 37, 0.14);
+        border-color: #B82432;
+      }
+    }
+
+    #gallery-lightbox {
+      transition: opacity 0.35s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .editorial-cursor {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-ivory-100 text-lacquer-950 selection:bg-lacquer-700 selection:text-ivory-50">
+
+  <!-- Barre de défilement -->
+  <div id="scroll-hairline" aria-hidden="true"></div>
+
+  <!-- Curseur éditorial desktop -->
+  <div id="editorial-cursor" class="editorial-cursor hidden md:block" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SECTION A — NAVIGATION LIQUID GLASS
+  ========================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4 transition-all duration-500">
+    <nav aria-label="Navigation principale" class="max-w-7xl mx-auto rounded-2xl liquid-glass-dark px-5 sm:px-7 py-3.5 flex items-center justify-between">
+      <!-- Identité RED DUMPLING -->
+      <a href="#accueil" class="flex items-center gap-3.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-400 rounded-xl">
+        <div class="w-10 h-10 rounded-xl bg-lacquer-700 border border-champagne-500/60 flex items-center justify-center relative overflow-hidden">
+          <svg class="w-8 h-8 text-ivory-50" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="34" height="34" rx="7" stroke="#B99A65" stroke-width="1.2" />
+            <text x="20" y="26" text-anchor="middle" fill="#F7F1E8" font-family="'Noto Sans SC', sans-serif" font-weight="700" font-size="18">燃</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.14em] text-ivory-50 font-semibold block leading-none">RED DUMPLING</span>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-champagne-400 block mt-1">50 Rue Dauphine • Paris 6e</span>
+        </div>
+      </a>
+
+      <!-- Liens de navigation desktop -->
+      <div class="hidden xl:flex items-center gap-7 text-xs uppercase tracking-[0.17em] text-ivory-100/90 font-medium">
+        <a href="#accueil" class="hover:text-champagne-400 transition-colors">Accueil</a>
+        <a href="#notre-histoire" class="hover:text-champagne-400 transition-colors">Notre Histoire</a>
+        <a href="#carte" class="hover:text-champagne-400 transition-colors">La Carte</a>
+        <a href="#savoir-faire" class="hover:text-champagne-400 transition-colors">Savoir-Faire</a>
+        <a href="#galerie" class="hover:text-champagne-400 transition-colors">Galerie</a>
+        <a href="#nous-trouver" class="hover:text-champagne-400 transition-colors">Nous Trouver</a>
+        <a href="#contact" class="hover:text-champagne-400 transition-colors">Contact</a>
+      </div>
+
+      <!-- Actions principales -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+33143255485" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-champagne-500/35 text-champagne-400 hover:bg-champagne-500/10 text-xs tracking-wider transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>01 43 25 54 85</span>
+        </a>
+        <a href="#carte" class="magnetic-btn px-4 sm:px-5 py-2.5 rounded-xl bg-lacquer-700 hover:bg-lacquer-600 text-ivory-50 text-xs uppercase tracking-[0.18em] font-semibold border border-champagne-500/40 shadow-lg">
+          Voir la Carte
+        </a>
+        <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Ouvrir le menu de navigation" class="xl:hidden p-2.5 rounded-xl border border-white/15 text-ivory-50 hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="mobile-nav-panel" class="hidden xl:hidden max-w-7xl mx-auto mt-2.5 rounded-2xl liquid-glass-dark p-6">
+      <div class="flex flex-col space-y-3.5 text-xs uppercase tracking-[0.2em] text-ivory-100">
+        <a href="#accueil" class="mobile-link py-1.5 border-b border-white/10 hover:text-champagne-400">Accueil</a>
+        <a href="#notre-histoire" class="mobile-link py-1.5 border-b border-white/10 hover:text-champagne-400">Notre Histoire</a>
+        <a href="#carte" class="mobile-link py-1.5 border-b border-white/10 hover:text-champagne-400">La Carte — 100% Fait Maison</a>
+        <a href="#savoir-faire" class="mobile-link py-1.5 border-b border-white/10 hover:text-champagne-400">Savoir-Faire Artisanal</a>
+        <a href="#galerie" class="mobile-link py-1.5 border-b border-white/10 hover:text-champagne-400">Galerie</a>
+        <a href="#nous-trouver" class="mobile-link py-1.5 border-b border-white/10 hover:text-champagne-400">Nous Trouver — 50 Rue Dauphine</a>
+        <a href="#contact" class="mobile-link py-1.5 border-b border-white/10 hover:text-champagne-400">Contact</a>
+        <a href="tel:+33143255485" class="pt-1 text-champagne-400 font-semibold">Appeler : +33 1 43 25 54 85</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION B — HERO CINÉMATOGRAPHIQUE PLEIN ÉCRAN
+    ========================================================== -->
+    <section id="accueil" class="relative min-h-screen flex items-end pb-14 sm:pb-20 pt-32 overflow-hidden bg-lacquer-950 text-ivory-100">
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <img
+          id="hero-parallax-img"
+          src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=2200&q=85"
+          alt="Paniers vapeur en bambou remplis de raviolis chinois fumants — photographie culinaire illustrative"
+          class="w-full h-full object-cover object-center scale-105 opacity-65"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-lacquer-950 via-lacquer-950/65 to-lacquer-950/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-lacquer-950/90 via-lacquer-900/45 to-transparent"></div>
+      </div>
+
+      <!-- Volutes de vapeur animées -->
+      <svg class="pointer-events-none absolute right-[12%] bottom-[22%] w-44 h-64 text-ivory-100/35 hidden lg:block" viewBox="0 0 160 220" fill="none" aria-hidden="true">
+        <path class="steam-line-1" d="M45 190 C30 150, 62 115, 45 75 C32 45, 55 20, 45 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path class="steam-line-2" d="M82 200 C98 155, 65 115, 85 70 C98 40, 75 18, 84 2" stroke="#B99A65" stroke-width="1.8" stroke-linecap="round" />
+        <path class="steam-line-3" d="M118 188 C105 148, 134 112, 116 72 C104 42, 126 22, 118 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8">
+        <div class="max-w-3xl space-y-6">
+          <div class="hero-stagger inline-flex items-center gap-3 px-4 py-1.5 rounded-full liquid-glass-dark">
+            <span class="w-2 h-2 rounded-full bg-lacquer-600"></span>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-champagne-400 font-medium">Saint-Germain-des-Prés • Ruelles de Chengdu • 100% Fait Maison</span>
+          </div>
+
+          <h1 class="hero-stagger font-serif text-5xl sm:text-7xl lg:text-[5.3rem] leading-[0.95] tracking-tight text-ivory-50 font-semibold">
+            L’ART DU <span class="italic text-champagne-400 font-normal">DUMPLING CHINOIS.</span>
+          </h1>
+
+          <p class="hero-stagger font-serif italic text-xl sm:text-2xl text-ivory-200/95 tracking-wide">
+            La tradition dans chaque pli. La gourmandise à chaque bouchée.
+          </p>
+
+          <p class="hero-stagger text-sm sm:text-base text-ivory-200/85 max-w-xl leading-relaxed">
+            Découvrez des raviolis et wontons chinois façonnés à la main par nos chefs selon des recettes inédites des différentes régions de Chine, dans un décor immersif inspiré des ruelles de Chengdu au cœur de Paris.
+          </p>
+
+          <div class="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+            <a href="#carte" class="magnetic-btn px-7 py-4 rounded-xl bg-lacquer-700 hover:bg-lacquer-600 text-ivory-50 text-xs uppercase tracking-[0.2em] font-semibold border border-champagne-500/45 shadow-2xl">
+              Explorer la Carte
+            </a>
+            <a href="#notre-histoire" class="magnetic-btn px-7 py-4 rounded-xl liquid-glass-dark hover:bg-white/10 text-ivory-50 text-xs uppercase tracking-[0.2em] font-semibold">
+              Découvrir Red Dumpling
+            </a>
+          </div>
+        </div>
+
+        <!-- Barre d'informations vérifiées -->
+        <div class="hero-stagger mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ivory-200/75">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span><strong class="text-champagne-400 font-medium">Adresse :</strong> 50 Rue Dauphine, 75006 Paris</span>
+            <span><strong class="text-champagne-400 font-medium">Métro :</strong> Odéon (Lignes 4 &amp; 10)</span>
+            <span><strong class="text-champagne-400 font-medium">Tél :</strong> <a href="tel:+33143255485" class="underline hover:text-ivory-50">+33 1 43 25 54 85</a></span>
+          </div>
+          <a href="#notre-histoire" class="inline-flex items-center gap-2 uppercase tracking-[0.24em] text-[10px] text-champagne-400 hover:text-ivory-50 transition-colors">
+            <span>Défiler pour découvrir</span>
+            <span>↓</span>
+          </a>
+        </div>
+      </div>
+
+      <span class="absolute bottom-3 right-4 z-10 text-[10px] text-ivory-200/45">
+        Photographie culinaire illustrative (Unsplash)
+      </span>
+    </section>
+
+    <!-- =========================================================
+         SECTION C — NOTRE HISTOIRE (TEXTE AUTHENTIQUE DU RESTAURANT)
+    ========================================================== -->
+    <section id="notre-histoire" class="py-24 lg:py-36 bg-ivory-100 text-lacquer-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Photographie éditoriale -->
+          <div class="lg:col-span-5 reveal-block">
+            <figure class="editorial-mask rounded-3xl shadow-[0_28px_70px_rgba(23,22,21,0.14)] bg-ivory-200">
+              <img
+                src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=1100&q=80"
+                alt="Raviolis chinois grillés dorés à la poêle — photographie culinaire illustrative"
+                loading="lazy"
+                class="w-full h-[460px] sm:h-[560px] object-cover"
+              />
+              <figcaption class="px-5 py-3 bg-ivory-50 text-[11px] text-charcoal-500 flex items-center justify-between border-t border-ivory-200">
+                <span>Savoir-faire artisanal &amp; recettes régionales de Chine</span>
+                <span class="italic">Photo illustrative</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Récit officiel de Red Dumpling -->
+          <div class="lg:col-span-7 lg:pl-6 space-y-7 reveal-block">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-[1px] bg-lacquer-700"></span>
+              <span class="text-xs uppercase tracking-[0.26em] text-lacquer-700 font-semibold">Notre Concept • Paris 6e</span>
+            </div>
+
+            <h2 class="font-serif text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.03] text-lacquer-950 font-semibold">
+              PLUS QU’UN RAVIOLI. <span class="italic text-lacquer-700 font-normal">UN SAVOIR-FAIRE.</span>
+            </h2>
+
+            <!-- Citation éditoriale mise en valeur avec le texte exact de l'établissement -->
+            <blockquote class="border-l-2 border-lacquer-700 pl-5 sm:pl-6 py-1 space-y-4">
+              <p class="text-base sm:text-lg text-lacquer-950 leading-relaxed font-medium">
+                « Red Dumpling est un concept unique spécialisé dans les raviolis et wontons chinois avec des recettes inédites venues tout droit des différentes régions de Chine. Un savoir-faire artisanal par excellence : tous les dumplings et wontons sont faits à la main par nos chefs. »
+              </p>
+              <p class="text-base sm:text-lg text-charcoal-800 leading-relaxed">
+                « Vous pouvez y vivre une expérience unique avec un décor super immersif reprenant les ruelles de Chengdu (Chine). Nous vous souhaitons donc de passer une agréable expérience au sein de notre restaurant. »
+              </p>
+            </blockquote>
+
+            <!-- Trois piliers de l'expérience -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-ivory-300">
+              <div>
+                <span class="font-chinese text-2xl text-lacquer-700 font-bold block mb-1">手工 • Fait Main</span>
+                <h3 class="font-serif text-xl font-semibold text-lacquer-950">Façonnés par nos Chefs</h3>
+                <p class="text-xs text-charcoal-500 mt-1 leading-relaxed">Tous nos dumplings et wontons sont pliés à la main chaque jour avec une pâte maison fine ou du Nord.</p>
+              </div>
+              <div>
+                <span class="font-chinese text-2xl text-lacquer-700 font-bold block mb-1">中国风味 • Régions</span>
+                <h3 class="font-serif text-xl font-semibold text-lacquer-950">Recettes Inédites</h3>
+                <p class="text-xs text-charcoal-500 mt-1 leading-relaxed">Des spécialités inspirées des différentes régions de Chine, du Sichuan jusqu’aux raviolis grillés du Nord.</p>
+              </div>
+              <div>
+                <span class="font-chinese text-2xl text-lacquer-700 font-bold block mb-1">成都 • Chengdu</span>
+                <h3 class="font-serif text-xl font-semibold text-lacquer-950">Décor Immersif</h3>
+                <p class="text-xs text-charcoal-500 mt-1 leading-relaxed">Une atmosphère unique qui vous transporte directement dans les ruelles animées de Chengdu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION D — LA CARTE & SPÉCIALITÉS VÉRIFIÉES
+    ========================================================== -->
+    <section id="carte" class="py-24 lg:py-32 bg-ivory-200/75 text-lacquer-950 border-y border-ivory-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <!-- En-tête et filtres de catégories -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal-block">
+          <div>
+            <span class="text-xs uppercase tracking-[0.28em] text-lacquer-700 font-semibold block mb-2">100% Fait Maison • Carte Vérifiée</span>
+            <h2 class="font-serif text-4xl sm:text-6xl leading-none text-lacquer-950 font-semibold">
+              NOS RAVIOLIS <span class="italic text-lacquer-700 font-normal">&amp; WONTONS</span>
+            </h2>
+          </div>
+
+          <!-- Filtres interactifs -->
+          <div id="menu-filter-bar" role="tablist" aria-label="Catégories de la carte" class="flex flex-wrap gap-2.5">
+            <button type="button" role="tab" aria-selected="true" data-cat="all" class="neu-pill active px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold cursor-pointer">
+              Toute la Carte
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="dumplings" class="neu-pill px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-charcoal-800 cursor-pointer">
+              Xiao Long Bao &amp; Grillés
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="wontons" class="neu-pill px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-charcoal-800 cursor-pointer">
+              Wontons &amp; Nouilles
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="starters" class="neu-pill px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-charcoal-800 cursor-pointer">
+              Fraîcheurs &amp; Desserts
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="midi" class="neu-pill px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-charcoal-800 cursor-pointer">
+              Menu Midi (13,90 €)
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille des plats vérifiés -->
+        <div id="menu-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+        <!-- Encart Menu Midi (vérifié sur la carte) -->
+        <div class="mt-14 rounded-3xl bg-lacquer-950 text-ivory-100 p-7 sm:p-10 border border-champagne-500/35 shadow-2xl reveal-block">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="text-xs uppercase tracking-[0.26em] text-champagne-400 font-semibold">Du Lundi au Vendredi • 12h – 15h (Hors jours fériés)</span>
+              <h3 class="font-serif text-3xl sm:text-4xl text-ivory-50 font-semibold">
+                MENU MIDI — <span class="text-champagne-400">13,90 €</span> / <span class="text-champagne-400">15,90 €</span>
+              </h3>
+              <p class="text-sm text-ivory-200/85 leading-relaxed">
+                <strong>Formule 13,90 € :</strong> Une entrée au choix (Salade de concombre mariné, Raviolis artisanaux grillés poulet légumes, ou Wontons artisanaux poulet légumes) + Un plat au choix (Soupe de nouilles et wontons au Bouillon de Bœuf mijoté, Nouilles et wontons Creamy Sésame et RED Oil, Soupe de nouilles et dumplings RED Tomato Bomb, ou Nouilles et dumplings RED Creamy Curry).<br />
+                <strong>Formule 15,90 € :</strong> Une entrée + Un plat + Une boisson au choix.
+              </p>
+            </div>
+            <div class="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3.5">
+              <a href="tel:+33143255485" class="magnetic-btn px-6 py-3.5 rounded-xl bg-lacquer-700 hover:bg-lacquer-600 text-ivory-50 text-xs uppercase tracking-[0.18em] font-semibold text-center border border-champagne-500/40">
+                Appeler le 01 43 25 54 85
+              </a>
+              <a href="#nous-trouver" class="magnetic-btn px-6 py-3.5 rounded-xl border border-champagne-500/40 text-champagne-400 hover:bg-white/5 text-xs uppercase tracking-[0.18em] font-semibold text-center">
+                50 Rue Dauphine
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION E — SAVOIR-FAIRE ARTISANAL
+    ========================================================== -->
+    <section id="savoir-faire" class="py-24 lg:py-32 bg-lacquer-950 text-ivory-100 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="max-w-3xl mb-16 reveal-block">
+          <span class="text-xs uppercase tracking-[0.28em] text-champagne-400 font-semibold block mb-3">Savoir-Faire Artisanal par Excellence • 工艺</span>
+          <h2 class="font-serif text-4xl sm:text-6xl lg:text-[4.2rem] leading-[1.02] text-ivory-50 font-semibold">
+            FAÇONNÉS À LA MAIN. <span class="italic text-champagne-400 font-normal">PENSÉS POUR LE PARTAGE.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-200/80 mt-4 leading-relaxed">
+            Tous les dumplings et wontons sont faits à la main par nos chefs : du pétrissage et du pliage minutieux jusqu’à la cuisson vapeur en panier bambou, la saisie dorée à la poêle et l’assaisonnement à notre huile épicée maison.
+          </p>
+        </div>
+
+        <!-- 4 étapes du savoir-faire -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="spotlight-card rounded-3xl liquid-glass-dark p-6 flex flex-col justify-between reveal-block">
+            <div>
+              <span class="font-serif italic text-3xl text-champagne-400">01</span>
+              <h3 class="font-serif text-2xl text-ivory-50 font-semibold mt-2">Pâte &amp; Pliage Main</h3>
+              <p class="text-xs text-ivory-200/75 mt-2 leading-relaxed">
+                Pâte fine et soyeuse étalée à la main pour les Xiao Long Bao et wontons du Sichuan, ou pâte épaisse du Nord pour nos raviolis grillés.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-widest text-champagne-400">
+              100% Faits à la Main
+            </div>
+          </article>
+
+          <article class="spotlight-card rounded-3xl liquid-glass-dark p-6 flex flex-col justify-between reveal-block">
+            <div>
+              <span class="font-serif italic text-3xl text-champagne-400">02</span>
+              <h3 class="font-serif text-2xl text-ivory-50 font-semibold mt-2">Quatre Farces Maison</h3>
+              <p class="text-xs text-ivory-200/75 mt-2 leading-relaxed">
+                Poulet légumes, crevette poulet légumes, bœuf mariné ou épinard et fromage : des garnitures généreuses préparées chaque jour.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-widest text-champagne-400">
+              Recettes Régionales
+            </div>
+          </article>
+
+          <article class="spotlight-card rounded-3xl liquid-glass-dark p-6 flex flex-col justify-between reveal-block">
+            <div>
+              <span class="font-serif italic text-3xl text-champagne-400">03</span>
+              <h3 class="font-serif text-2xl text-ivory-50 font-semibold mt-2">Vapeur &amp; Poêle Dorée</h3>
+              <p class="text-xs text-ivory-200/75 mt-2 leading-relaxed">
+                Cuisson vapeur douce pour préserver le bouillon brûlant des Xiao Long Bao, ou saisie à la poêle pour des dessous croustillants et moelleux dedans.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-widest text-champagne-400">
+              Textures Contrastées
+            </div>
+          </article>
+
+          <article class="spotlight-card rounded-3xl liquid-glass-dark p-6 flex flex-col justify-between reveal-block">
+            <div>
+              <span class="font-serif italic text-3xl text-champagne-400">04</span>
+              <h3 class="font-serif text-2xl text-ivory-50 font-semibold mt-2">Huile RED &amp; Bouillons</h3>
+              <p class="text-xs text-ivory-200/75 mt-2 leading-relaxed">
+                Sublimés par notre huile épicée maison, notre sauce sésame crémeuse ou notre bouillon de bœuf longuement mijoté à feu doux.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-widest text-champagne-400">
+              Esprit de Chengdu
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION F — L'IMMERSION DANS LES RUELLES DE CHENGDU
+    ========================================================== -->
+    <section class="py-24 lg:py-32 bg-ivory-100 text-lacquer-950 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-block">
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs uppercase tracking-[0.28em] text-lacquer-700 font-semibold block">Atmosphère &amp; Convivialité</span>
+            <h2 class="font-serif text-4xl sm:text-6xl leading-[1.02] text-lacquer-950 font-semibold">
+              LES RUELLES DE CHENGDU <span class="italic text-lacquer-700 font-normal">AU CŒUR DE PARIS.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-charcoal-800 leading-relaxed">
+              Chez Red Dumpling, chaque détail du décor immersif évoque l’effervescence chaleureuse des ruelles de Chengdu. Partagez un panier de Xiao Long Bao fumants, des raviolis grillés croustillants et un bol de wontons Creamy Sésame &amp; RED Oil en bonne compagnie.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory-200 text-xs font-medium text-charcoal-800">Décor Immersif Chengdu</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory-200 text-xs font-medium text-charcoal-800">Raviolis &amp; Wontons Maison</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory-200 text-xs font-medium text-charcoal-800">Thés Glacés &amp; Cocktails</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <figure class="editorial-mask rounded-3xl shadow-2xl bg-ivory-200">
+              <img
+                src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1400&q=80"
+                alt="Assortiment de raviolis chinois et bols fumants servis chauds — photographie culinaire illustrative"
+                loading="lazy"
+                class="w-full h-[380px] sm:h-[470px] object-cover"
+              />
+              <figcaption class="px-5 py-3 bg-ivory-50 text-[11px] text-charcoal-500 flex items-center justify-between border-t border-ivory-200">
+                <span>Paniers vapeur, huile épicée maison et bols réconfortants</span>
+                <span class="italic">Photographie culinaire illustrative (Unsplash)</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION G — GALERIE CULINAIRE INTERACTIVE + VISIONNEUSE
+    ========================================================== -->
+    <section id="galerie" class="py-24 lg:py-32 bg-ivory-200/70 text-lacquer-950 border-t border-ivory-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-block">
+          <div>
+            <span class="text-xs uppercase tracking-[0.28em] text-lacquer-700 font-semibold block mb-2">Inspirations Culinaires</span>
+            <h2 class="font-serif text-4xl sm:text-6xl leading-none text-lacquer-950 font-semibold">
+              GALERIE <span class="italic text-lacquer-700 font-normal">GOURMANDE</span>
+            </h2>
+          </div>
+          <p class="text-xs text-charcoal-500 max-w-sm">
+            Cliquez sur une photographie pour l’afficher en plein écran. Toutes les images ci-dessous sont des photographies culinaires illustratives (Unsplash).
+          </p>
+        </div>
+
+        <!-- Grille éditoriale asymétrique -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5">
+          <button type="button" data-idx="0" class="gallery-item lg:col-span-7 editorial-mask rounded-3xl h-72 sm:h-96 text-left group cursor-pointer shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-lacquer-700">
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1400&q=80" alt="Raviolis vapeur en panier bambou — photographie illustrative" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-lacquer-950/80 via-transparent to-transparent flex items-end justify-between p-6">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-champagne-400 block">Photographie Illustrative</span>
+                <span class="font-serif text-2xl text-ivory-50">Paniers Vapeur en Bambou</span>
+              </div>
+              <span class="px-3 py-1 rounded-full liquid-glass-dark text-ivory-50 text-[11px]">Agrandir ↗</span>
+            </div>
+          </button>
+
+          <button type="button" data-idx="1" class="gallery-item lg:col-span-5 editorial-mask rounded-3xl h-72 sm:h-96 text-left group cursor-pointer shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-lacquer-700">
+            <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=1200&q=80" alt="Raviolis grillés croustillants — photographie illustrative" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-lacquer-950/80 via-transparent to-transparent flex items-end justify-between p-6">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-champagne-400 block">Photographie Illustrative</span>
+                <span class="font-serif text-2xl text-ivory-50">Raviolis Grillés Dorés</span>
+              </div>
+              <span class="px-3 py-1 rounded-full liquid-glass-dark text-ivory-50 text-[11px]">Agrandir ↗</span>
+            </div>
+          </button>
+
+          <button type="button" data-idx="2" class="gallery-item lg:col-span-4 editorial-mask rounded-3xl h-72 sm:h-80 text-left group cursor-pointer shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-lacquer-700">
+            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=1000&q=80" alt="Soupe de nouilles et wontons — photographie illustrative" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-lacquer-950/80 via-transparent to-transparent flex items-end justify-between p-5">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-champagne-400 block">Photographie Illustrative</span>
+                <span class="font-serif text-xl text-ivory-50">Bols de Nouilles &amp; Bouillon</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full liquid-glass-dark text-ivory-50 text-[11px]">↗</span>
+            </div>
+          </button>
+
+          <button type="button" data-idx="3" class="gallery-item lg:col-span-4 editorial-mask rounded-3xl h-72 sm:h-80 text-left group cursor-pointer shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-lacquer-700">
+            <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1000&q=80" alt="Wontons à l'huile épicée du Sichuan — photographie illustrative" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-lacquer-950/80 via-transparent to-transparent flex items-end justify-between p-5">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-champagne-400 block">Photographie Illustrative</span>
+                <span class="font-serif text-xl text-ivory-50">Huile Épicée &amp; Sésame</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full liquid-glass-dark text-ivory-50 text-[11px]">↗</span>
+            </div>
+          </button>
+
+          <button type="button" data-idx="4" class="gallery-item lg:col-span-4 editorial-mask rounded-3xl h-72 sm:h-80 text-left group cursor-pointer shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-lacquer-700">
+            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1000&q=80" alt="Table de raviolis chinois à partager — photographie illustrative" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-lacquer-950/80 via-transparent to-transparent flex items-end justify-between p-5">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-champagne-400 block">Photographie Illustrative</span>
+                <span class="font-serif text-xl text-ivory-50">Table de Partage</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full liquid-glass-dark text-ivory-50 text-[11px]">↗</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION H & I — FAÇADE 360° OFFICIELLE & NOUS TROUVER
+    ========================================================== -->
+    <section id="nous-trouver" class="py-24 lg:py-32 bg-ivory-100 text-lacquer-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-14">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal-block">
+          <div>
+            <span class="text-xs uppercase tracking-[0.28em] text-lacquer-700 font-semibold block mb-2">Saint-Germain-des-Prés • Odéon • Pont-Neuf</span>
+            <h2 class="font-serif text-4xl sm:text-6xl leading-none text-lacquer-950 font-semibold">
+              NOUS <span class="italic text-lacquer-700 font-normal">TROUVER</span>
+            </h2>
+          </div>
+
+          <!-- Sélecteur entre Plan Google Maps et Vues 360° officielles -->
+          <div class="flex flex-wrap gap-2.5" id="location-view-switcher">
+            <button type="button" data-embed="map" class="loc-tab-btn neu-pill active px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold cursor-pointer">
+              Plan Google Maps
+            </button>
+            <button type="button" data-embed="street1" class="loc-tab-btn neu-pill px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-charcoal-800 cursor-pointer">
+              Façade 360° Rue Dauphine
+            </button>
+            <button type="button" data-embed="street2" class="loc-tab-btn neu-pill px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-charcoal-800 cursor-pointer">
+              Vue 360° Quartier
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-block">
+          <!-- Fiche adresse & horaires -->
+          <div class="lg:col-span-5 rounded-3xl bg-lacquer-950 text-ivory-100 p-8 sm:p-10 flex flex-col justify-between shadow-2xl border border-champagne-500/35">
+            <div class="space-y-6">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.26em] text-champagne-400 font-semibold">RED DUMPLING — PARIS</span>
+                <h3 class="font-serif text-3xl text-ivory-50 font-semibold mt-1">50 Rue Dauphine</h3>
+                <p class="text-sm text-ivory-200/85">75006 Paris, France</p>
+              </div>
+
+              <div class="space-y-2 text-xs text-ivory-200/85 border-y border-white/10 py-5">
+                <p><strong class="text-champagne-400">Métro :</strong> Odéon (Lignes 4 &amp; 10)</p>
+                <p><strong class="text-champagne-400">Quartier :</strong> Saint-Germain-des-Prés, à deux pas du Pont-Neuf et des quais de Seine</p>
+                <p><strong class="text-champagne-400">Téléphone :</strong> <a href="tel:+33143255485" class="underline hover:text-ivory-50">+33 1 43 25 54 85</a></p>
+              </div>
+
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-champagne-400 font-semibold block mb-2">Horaires d’Ouverture</span>
+                <ul class="space-y-1.5 text-xs text-ivory-200/90">
+                  <li class="flex justify-between"><span>Lundi – Jeudi</span><span>12h00 – 22h45</span></li>
+                  <li class="flex justify-between"><span>Vendredi – Samedi</span><span>12h00 – 23h00</span></li>
+                  <li class="flex justify-between"><span>Dimanche</span><span>12h00 – 22h45</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row gap-3">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Red+Dumpling+50+Rue+Dauphine+75006+Paris"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="magnetic-btn flex-1 py-3.5 px-5 rounded-xl bg-lacquer-700 hover:bg-lacquer-600 text-ivory-50 text-xs uppercase tracking-[0.18em] font-semibold text-center border border-champagne-500/40"
+              >
+                Itinéraire Google Maps ↗
+              </a>
+              <a
+                href="tel:+33143255485"
+                class="magnetic-btn py-3.5 px-5 rounded-xl border border-champagne-500/40 text-champagne-400 hover:bg-white/5 text-xs uppercase tracking-[0.18em] font-semibold text-center"
+              >
+                Appeler
+              </a>
+            </div>
+          </div>
+
+          <!-- Carte interactive / Vues 360° Google Maps -->
+          <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-2xl border border-ivory-300 bg-lacquer-950 min-h-[400px] sm:min-h-[460px] flex flex-col">
+            <div class="px-5 py-3 bg-lacquer-950 text-ivory-200 text-xs flex items-center justify-between border-b border-white/10">
+              <span id="location-embed-caption">Plan Google Maps — 50 Rue Dauphine, 75006 Paris</span>
+              <span class="text-champagne-400 font-medium">75006 Paris</span>
+            </div>
+            <iframe
+              id="location-iframe"
+              src="https://maps.google.com/maps?q=Red+Dumpling,+50+Rue+Dauphine,+75006+Paris&t=&z=17&ie=UTF8&iwloc=&output=embed"
+              class="w-full flex-1 border-0 min-h-[360px]"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="RED DUMPLING — 50 Rue Dauphine, 75006 Paris"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION J — CONTACT DIRECT
+    ========================================================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-ivory-200/80 text-lacquer-950 border-t border-ivory-300">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6 reveal-block">
+        <span class="text-xs uppercase tracking-[0.28em] text-lacquer-700 font-semibold">Contact Direct • Paris 6e</span>
+        <h2 class="font-serif text-4xl sm:text-6xl text-lacquer-950 font-semibold">
+          NOUS RENDRE VISITE <span class="italic text-lacquer-700 font-normal">OU APPELER</span>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal-800 max-w-2xl mx-auto leading-relaxed">
+          Nous vous accueillons tout au long de la journée au <strong>50 Rue Dauphine, 75006 Paris</strong>. Pour toute question concernant notre carte, le service du midi ou un renseignement, contactez directement le restaurant par téléphone.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 text-left">
+          <div class="rounded-2xl liquid-glass-light p-6">
+            <span class="text-[11px] uppercase tracking-widest text-lacquer-700 font-semibold block">Adresse</span>
+            <p class="font-serif text-2xl font-semibold text-lacquer-950 mt-1">50 Rue Dauphine</p>
+            <p class="text-xs text-charcoal-500 mt-1">75006 Paris, France • Métro Odéon (Lignes 4 &amp; 10)</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Red+Dumpling+50+Rue+Dauphine+75006+Paris" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-xs font-semibold uppercase tracking-wider text-lacquer-700 hover:underline">
+              Ouvrir dans Google Maps ↗
+            </a>
+          </div>
+
+          <div class="rounded-2xl liquid-glass-light p-6">
+            <span class="text-[11px] uppercase tracking-widest text-lacquer-700 font-semibold block">Téléphone</span>
+            <p class="font-serif text-2xl font-semibold text-lacquer-950 mt-1">01 43 25 54 85</p>
+            <p class="text-xs text-charcoal-500 mt-1">Ligne directe du restaurant (+33 1 43 25 54 85)</p>
+            <a href="tel:+33143255485" class="inline-block mt-4 text-xs font-semibold uppercase tracking-wider text-lacquer-700 hover:underline">
+              Appeler maintenant →
+            </a>
+          </div>
+
+          <div class="rounded-2xl liquid-glass-light p-6">
+            <span class="text-[11px] uppercase tracking-widest text-lacquer-700 font-semibold block">Horaires</span>
+            <p class="font-serif text-2xl font-semibold text-lacquer-950 mt-1">Ouvert 7j/7</p>
+            <p class="text-xs text-charcoal-500 mt-1">Lun–Jeu &amp; Dim : 12h00–22h45 • Ven–Sam : 12h00–23h00</p>
+            <a href="#carte" class="inline-block mt-4 text-xs font-semibold uppercase tracking-wider text-lacquer-700 hover:underline">
+              Découvrir la carte →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION K — PIED DE PAGE ÉDITORIAL
+  ========================================================== -->
+  <footer class="bg-lacquer-950 text-ivory-200 py-14 px-4 sm:px-8 border-t border-champagne-500/25">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="font-chinese text-2xl text-lacquer-600 font-bold">燃</span>
+          <span class="font-serif text-2xl tracking-[0.14em] text-ivory-50 font-semibold">RED DUMPLING</span>
+        </div>
+        <p class="text-xs text-ivory-200/70 mt-2">
+          50 Rue Dauphine, 75006 Paris, France • Tél : <a href="tel:+33143255485" class="underline hover:text-ivory-50">+33 1 43 25 54 85</a>
+        </p>
+        <p class="text-[11px] text-ivory-200/55 mt-1">
+          Lun–Jeu &amp; Dim : 12h00–22h45 • Ven–Sam : 12h00–23h00
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-6 text-xs uppercase tracking-[0.18em] text-ivory-200/80">
+        <a href="#accueil" class="hover:text-champagne-400">Accueil</a>
+        <a href="#notre-histoire" class="hover:text-champagne-400">Notre Histoire</a>
+        <a href="#carte" class="hover:text-champagne-400">La Carte</a>
+        <a href="#savoir-faire" class="hover:text-champagne-400">Savoir-Faire</a>
+        <a href="#galerie" class="hover:text-champagne-400">Galerie</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Red+Dumpling+50+Rue+Dauphine+75006+Paris" target="_blank" rel="noopener noreferrer" class="hover:text-champagne-400">Google Maps ↗</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-ivory-200/50">
+      <span>© RED DUMPLING — 50 Rue Dauphine, 75006 Paris. Tous droits réservés.</span>
+      <span>Photographies culinaires via Unsplash signalées comme illustratives.</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VISIONNEUSE GALERIE PLEIN ÉCRAN (CLAVIER & TACTILE)
+  ========================================================== -->
+  <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Galerie photo plein écran" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-lacquer-950/95 backdrop-blur-md p-4 sm:p-8">
+    <button id="lightbox-close" type="button" aria-label="Fermer la galerie" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-ivory-50 flex items-center justify-center text-lg cursor-pointer">
+      ✕
+    </button>
+    <button id="lightbox-prev" type="button" aria-label="Photographie précédente" class="absolute left-3 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-ivory-50 flex items-center justify-center text-lg cursor-pointer">
+      ←
+    </button>
+    <div class="max-w-4xl w-full text-center space-y-4">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto mx-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="font-serif text-xl text-ivory-50"></p>
+      <p class="text-[11px] uppercase tracking-widest text-champagne-400">Photographie Culinaire Illustrative (Unsplash) • Flèches ← / → ou Échap</p>
+    </div>
+    <button id="lightbox-next" type="button" aria-label="Photographie suivante" class="absolute right-3 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-ivory-50 flex items-center justify-center text-lg cursor-pointer">
+      →
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SCRIPT APPLICATIF (LENIS, GSAP, CARTE, VISIONNEUSE, MAPS)
+  ========================================================== -->
+  <script>
+    // Plats et tarifs vérifiés sur la carte RED DUMPLING Paris
+    const VERIFIED_MENU_ITEMS = [
+      {
+        category: 'dumplings',
+        badge: 'Vapeur • 6 pcs',
+        chinese: '小笼包',
+        title: 'Xiao Long Bao — Bouchées vapeur au bouillon',
+        price: '9,80 €',
+        desc: 'Délicats raviolis chinois à la pâte fine faits maison, cuits vapeur, garnis d’une farce au poulet et légumes et d’un bouillon chaud.',
+        image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'dumplings',
+        badge: 'Poêlés • 4 pcs',
+        chinese: '生煎包',
+        title: 'Sheng Jian Bao — Petits pains farcis poêlés',
+        price: '8,80 €',
+        desc: 'Petites brioches moelleuses faites maison, farce au poulet et légumes et bouillon savoureux, grillées dessous et moelleuses dedans.',
+        image: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'dumplings',
+        badge: 'Grillés • 6 / 12 pcs',
+        chinese: '手工煎锅贴',
+        title: 'Raviolis artisanaux grillés (4 farces au choix)',
+        price: '8,80 € / 12,80 €',
+        desc: 'Raviolis du Nord à pâte épaisse faits maison, grillés et moelleux. Farces : poulet légumes, crevette poulet légumes, bœuf mariné ou épinard et fromage.',
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'dumplings',
+        badge: 'Recette Spéciale • 4 pcs',
+        chinese: '芝士玉米手工锅贴',
+        title: 'Raviolis grillés corn cheese sauce cheddar',
+        price: '8,80 €',
+        desc: 'Nos raviolis du Nord au poulet et légumes, recouverts d’une sauce cheddar onctueuse et de maïs croquant.',
+        image: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'wontons',
+        badge: 'Sichuan • 12 pcs',
+        chinese: '红油芝麻酱抄手',
+        title: 'Wontons Creamy Sésame & RED Oil',
+        price: '13,80 €',
+        desc: 'Recette typique du Sichuan : sauce enveloppante au sésame, huile épicée maison et mélange d’épices. 4 farces au choix.',
+        image: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'wontons',
+        badge: 'Bouillon Bœuf Mijoté',
+        chinese: '抄手红烧牛肉汤面',
+        title: 'Nouilles, wontons et poitrine de bœuf braisée',
+        price: '14,80 €',
+        desc: 'Bouillon de bœuf longuement mijoté à feu doux avec nouilles artisanales, wontons maison, poitrine de bœuf braisée, pak choï, ciboulette et coriandre.',
+        image: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'wontons',
+        badge: 'Wok & Wontons • 12 pcs',
+        chinese: '炒蔬菜抄手',
+        title: 'Wontons et golden veggie wok',
+        price: '14,50 €',
+        desc: 'Wontons artisanaux servis avec une poêlée de légumes frais sautés au wok (également disponible en soupe au bouillon de bœuf).',
+        image: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'starters',
+        badge: 'Petite Fraîcheur',
+        chinese: '拍黄瓜',
+        title: 'Salade de concombre mariné',
+        price: '6,80 €',
+        desc: 'Salade de concombre mariné avec du vinaigre de riz, sauce soja, huile de sésame et huile épicée maison.',
+        image: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'starters',
+        badge: 'Dessert Maison • 2 baos',
+        chinese: '红心熔岩包',
+        title: 'Red Love Bao — Fraise & chocolat coulant',
+        price: '7,80 €',
+        desc: 'Deux baos rouges moelleux à la fraise cachant un cœur de chocolat chaud intensément coulant. Une explosion de gourmandise à chaque bouchée.',
+        image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'midi',
+        badge: 'Lun–Ven • 12h–15h',
+        chinese: '午市套餐',
+        title: 'Menu Midi — Entrée + Plat (ou + Boisson)',
+        price: '13,90 € / 15,90 €',
+        desc: 'Entrée au choix (concombre mariné, raviolis grillés ou wontons) + Plat au choix (Bouillon bœuf, Creamy Sésame & RED Oil, RED Tomato Bomb ou RED Creamy Curry).',
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      {
+        src: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1600&q=85',
+        caption: 'Paniers Vapeur en Bambou — Xiao Long Bao & Bouchées Vapeur'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=1600&q=85',
+        caption: 'Raviolis Grillés Dorés — Sheng Jian Bao & Raviolis du Nord'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=1600&q=85',
+        caption: 'Bols de Nouilles & Bouillon — Bouillon de Bœuf Mijoté'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1600&q=85',
+        caption: 'Huile Épicée & Sésame — Wontons Creamy Sésame & RED Oil'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1600&q=85',
+        caption: 'Table de Partage — Raviolis & Wontons Chinois à Paris 6e'
+      }
+    ];
+
+    let activeLightboxIndex = 0;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initSmoothScrollAndGsap();
+      initNavigation();
+      initMenuShowcase();
+      initSpotlightCards();
+      initGalleryLightbox();
+      initLocationSwitcher();
+      initDesktopCursorAndMagnetics();
+    });
+
+    function initSmoothScrollAndGsap() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+        const lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          lenis.on('scroll', ScrollTrigger.update);
+        }
+      }
+
+      if (typeof gsap !== 'undefined') {
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+
+          gsap.to('#scroll-hairline', {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.body,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.2
+            }
+          });
+
+          if (!prefersReducedMotion) {
+            gsap.to('#hero-parallax-img', {
+              yPercent: 14,
+              scale: 1.12,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#accueil',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+              }
+            });
+
+            gsap.utils.toArray('.reveal-block').forEach((block) => {
+              gsap.from(block, {
+                y: 34,
+                opacity: 0,
+                duration: 0.9,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: block,
+                  start: 'top 86%',
+                  once: true
+                }
+              });
+            });
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          gsap.from('.hero-stagger', {
+            y: 28,
+            opacity: 0,
+            duration: 0.95,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform'
+          });
+        }
+      }
+    }
+
+    function initNavigation() {
+      const header = document.getElementById('site-header');
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const panel = document.getElementById('mobile-nav-panel');
+      if (!toggle || !panel || !header) return;
+
+      let isMouseInsideNav = false;
+      let hideTimeout = null;
+
+      function showNav() {
+        clearTimeout(hideTimeout);
+        header.classList.remove('nav-hidden');
+      }
+
+      function scheduleHideNav() {
+        clearTimeout(hideTimeout);
+        const isMobileMenuOpen = !panel.classList.contains('hidden');
+        if (isMouseInsideNav || isMobileMenuOpen || window.scrollY <= 40) return;
+        hideTimeout = setTimeout(() => {
+          if (!isMouseInsideNav && panel.classList.contains('hidden') && window.scrollY > 40) {
+            header.classList.add('nav-hidden');
+          }
+        }, 450);
+      }
+
+      header.addEventListener('mouseenter', () => {
+        isMouseInsideNav = true;
+        showNav();
+      });
+
+      header.addEventListener('mouseleave', () => {
+        isMouseInsideNav = false;
+        scheduleHideNav();
+      });
+
+      // Réaffichage automatique si la souris approche le haut de l'écran ou en haut de page
+      window.addEventListener('mousemove', (e) => {
+        if (e.clientY <= 72) {
+          showNav();
+        } else if (!isMouseInsideNav && window.scrollY > 40) {
+          scheduleHideNav();
+        }
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY <= 40) {
+          showNav();
+        } else if (!isMouseInsideNav) {
+          scheduleHideNav();
+        }
+      }, { passive: true });
+
+      toggle.addEventListener('click', () => {
+        const isOpen = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        if (!isOpen) showNav();
+      });
+
+      panel.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          panel.classList.add('hidden');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function initMenuShowcase() {
+      const grid = document.getElementById('menu-cards-grid');
+      const filterBtns = document.querySelectorAll('#menu-filter-bar button');
+      if (!grid) return;
+
+      function renderCards(category) {
+        const filtered = category === 'all'
+          ? VERIFIED_MENU_ITEMS
+          : VERIFIED_MENU_ITEMS.filter((item) => item.category === category);
+
+        grid.innerHTML = filtered.map((item) => `
+          <article class="rounded-3xl bg-ivory-50 border border-ivory-300/90 overflow-hidden shadow-[0_14px_38px_rgba(23,22,21,0.06)] flex flex-col justify-between group">
+            <div>
+              <div class="editorial-mask h-56 bg-ivory-200 relative">
+                <img src="${item.image}" alt="${item.title} — photographie culinaire illustrative" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full liquid-glass-dark text-ivory-50 text-[10px] uppercase tracking-widest font-medium">
+                  ${item.badge}
+                </span>
+                <span class="absolute bottom-2.5 right-3 text-[10px] text-ivory-50/85 bg-lacquer-950/65 px-2 py-0.5 rounded">
+                  Photo illustrative
+                </span>
+              </div>
+              <div class="p-6">
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="font-chinese text-sm text-lacquer-700 font-bold">${item.chinese}</span>
+                  <span class="font-serif text-xl font-bold text-lacquer-700">${item.price}</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-lacquer-950 mt-1 leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-charcoal-500 mt-2.5 leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-5 pt-3 border-t border-ivory-200 flex items-center justify-between text-[11px] text-charcoal-500">
+              <span>50 Rue Dauphine • Paris 6e</span>
+              <a href="tel:+33143255485" class="font-semibold text-lacquer-700 hover:underline">Appeler / Infos →</a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('text-charcoal-800');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-charcoal-800');
+          btn.setAttribute('aria-selected', 'true');
+          renderCards(btn.dataset.cat);
+        });
+      });
+
+      renderCards('all');
+    }
+
+    function initSpotlightCards() {
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    function initGalleryLightbox() {
+      const lightbox = document.getElementById('gallery-lightbox');
+      const imgEl = document.getElementById('lightbox-img');
+      const capEl = document.getElementById('lightbox-caption');
+      const closeBtn = document.getElementById('lightbox-close');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      if (!lightbox || !imgEl || !capEl) return;
+
+      function openLightbox(idx) {
+        activeLightboxIndex = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+        const item = GALLERY_ITEMS[activeLightboxIndex];
+        imgEl.src = item.src;
+        imgEl.alt = item.caption;
+        capEl.textContent = item.caption;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.gallery-item').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.idx)));
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      prevBtn.addEventListener('click', () => openLightbox(activeLightboxIndex - 1));
+      nextBtn.addEventListener('click', () => openLightbox(activeLightboxIndex + 1));
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(activeLightboxIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
+      });
+    }
+
+    function initLocationSwitcher() {
+      const EMBEDS = {
+        map: {
+          url: 'https://maps.google.com/maps?q=Red+Dumpling,+50+Rue+Dauphine,+75006+Paris&t=&z=17&ie=UTF8&iwloc=&output=embed',
+          caption: 'Plan Google Maps — 50 Rue Dauphine, 75006 Paris (Métro Odéon)'
+        },
+        street1: {
+          url: 'https://www.google.com/maps/embed?pb=!1m16!1m11!1m3!1d3!2d2.338564597587864!3d48.85403441444697!2m2!1f0!2f90!3m2!1i1024!2i768!4f75!3m3!1m2!1s0x47e67100528de0e1%3A0x4fbb016383d5c235!2sRed%20Dumpling!4v1796829308370',
+          caption: 'Façade 360° Google Maps — RED DUMPLING, 50 Rue Dauphine'
+        },
+        street2: {
+          url: 'https://www.google.com/maps/embed?pb=!1m16!1m11!1m3!1d3!2d2.3386392!3d48.853891499999996!2m2!1f0!2f90!3m2!1i1024!2i768!4f75!3m3!1m2!1s0x47e67100528de0e1%3A0x4fbb016383d5c235!2sRed%20Dumpling!4v1796829350347',
+          caption: 'Vue 360° Rue Dauphine — Saint-Germain-des-Prés, Paris 6e'
+        }
+      };
+
+      const iframe = document.getElementById('location-iframe');
+      const caption = document.getElementById('location-embed-caption');
+      const btns = document.querySelectorAll('.loc-tab-btn');
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.embed;
+          if (!EMBEDS[mode] || !iframe) return;
+
+          btns.forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('text-charcoal-800');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-charcoal-800');
+
+          iframe.src = EMBEDS[mode].url;
+          if (caption) caption.textContent = EMBEDS[mode].caption;
+        });
+      });
+    }
+
+    function initDesktopCursorAndMagnetics() {
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!isFinePointer || prefersReducedMotion) return;
+
+      const cursor = document.getElementById('editorial-cursor');
+      if (cursor) {
+        window.addEventListener('mousemove', (e) => {
+          cursor.style.left = `${e.clientX}px`;
+          cursor.style.top = `${e.clientY}px`;
+        }, { passive: true });
+
+        document.querySelectorAll('a, button').forEach((el) => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('expanded'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
+        });
+      }
+
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - rect.left - rect.width / 2) * 0.22;
+          const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
+          btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
